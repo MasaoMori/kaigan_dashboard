@@ -94,6 +94,8 @@ streamlit run 00_Home.py          # 必ず kaigan_dashboard 直下で実行(デ�
    `streamlit run 00_Home.py --server.port $PORT --server.address 0.0.0.0 --server.headless true` /
    環境変数 `PYTHON_VERSION=3.13.2`、`CARTO_API_KEY` / Health Check Path `/_stcore/health`。
 
+* CARTO のキーは、環境変数 `CARTO_API_KEY` → `.streamlit/secrets.toml`(または Community Cloud の Secrets)の順に探す(`carto_tiles.py`)。
+* `PYTHON_VERSION` は Render が読む設定で、ソースコード側の対応は不要。
 * 無料プランはメモリ約512MB。geopandas を使う Ward Population ページが落ちないか公開前に確認する。
 * 15分ほどアクセスがないと停止し、次のアクセスで再起動する(初回表示に1分ほどかかる)。
 * `requirements.txt` は動作確認済みのバージョンに固定している。

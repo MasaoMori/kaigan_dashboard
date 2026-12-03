@@ -8,16 +8,10 @@ import os
 import streamlit as st
 import st_aggrid as AgGrid
 from streamlit_folium import st_folium
+from carto_tiles import carto_tiles
 
-# CARTO ベースマップ(API キー必須)。キーは .streamlit/secrets.toml か環境変数 CARTO_API_KEY から読む。
-try:
-    _carto_key = st.secrets['CARTO_API_KEY']
-except (KeyError, FileNotFoundError):   # secrets.toml が無い/キー未設定のときは環境変数
-    _carto_key = os.environ.get('CARTO_API_KEY', '')
-CARTO_TILES = 'https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=' + _carto_key
-CARTO_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-if not _carto_key:
-    st.warning('CARTO の API キーが未設定のため、地図の背景が表示されません。.streamlit/secrets.toml を確認してください。')
+# CARTO ベースマップ(API キーは環境変数 CARTO_API_KEY か .streamlit/secrets.toml から読む)
+CARTO_TILES, CARTO_ATTR = carto_tiles()
 
 
 ### 各種定数の設定
