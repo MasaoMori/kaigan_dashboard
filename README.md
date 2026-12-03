@@ -26,3 +26,47 @@
 4. 可視化は、各区ごとに当選者の得票数を過去3回の選挙を追って折れ線グラフ、表で示した。最上部には選挙の概要を示した。
 
 
+
+## 実行環境(セットアップ)
+
+Python 3.13 で動作確認済み(3.14 は geopandas などの依存ライブラリが未対応の可能性があるため非推奨)。
+
+```bash
+cd kaigan_dashboard
+python3.13 -m venv .venv          # pyenv の場合: PYENV_VERSION=3.13.2 python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run 00_Home.py          # 必ず kaigan_dashboard 直下で実行(データのパスがカレントディレクトリ基準)
+```
+
+* `.venv` は Git に含めない(`.gitignore` 済み)。
+* pandas は 3 未満に固定している(`requirements.txt` のコメント参照)。
+
+## Streamlit Community Cloud での公開
+
+1. https://share.streamlit.io で「Create app」→ このリポジトリ(`MasaoMori/kaigan_dashboard`)、ブランチ `main`、Main file path に `00_Home.py` を指定。
+2. 「Advanced settings」で **Python version は 3.13**、**Secrets** に次を貼り付ける(キーは https://www.carto.com/basemaps/apikey/ で取得):
+
+   ```toml
+   CARTO_API_KEY = "取得したAPIキー"
+   ```
+3. Deploy。キーを変えたいときは、アプリの Settings → Secrets を編集する。
+
+* API キーは Git に入れない。ローカルでは `.streamlit/secrets.toml`(`.gitignore` 済み。見本は `secrets.toml.example`)。
+* リポジトリは公開なので、`data/` の内容もすべて公開される。
+* CARTO のキー管理画面で、使えるドメインをアプリの URL(`*.streamlit.app`)に限定すると安全。
+
+## 人口データ(Ward Population)の年別管理
+
+`data/population/<年>/` に年ごとのフォルダを置くと、サイドバー「データの年」の選択肢に自動で増える(新しい年が既定)。
+
+| ファイル | 内容 |
+|---|---|
+| `for_bi.csv` | 町丁目×5歳階級。列: `区,町丁目名,大字町丁目コード,世代,gord,人口` |
+| `for_bi_rough.csv` | 年齢別が公表されていない区の全世代総数。列: `区,町丁目名,世代(=全世代),人口` |
+| `reference_date.csv` | 区ごとの `データ基準日`・`外国人の扱い`(画面に表示される) |
+
+* `2023`: 従来のデータ(各区の基準日は 2022年1月〜2023年1月。基準日が分からない区は「不明」)。
+* `2026`: 2026年に各区サイトから取得して整形したデータ。基準日は区ごとに異なる。
+* 町丁目名は地図データ(`geoshape/*.geojson` の `S_NAME`)と一致させる(丁目は漢数字)。
+* 年を追加するときは、フォルダを作って上の3ファイルを置くだけ(コード変更は不要)。

@@ -1,13 +1,12 @@
-pandas
-plotly
+streamlit
+# pandas 3 では Styler.applymap などが削除され 01_Election / 02_Population が動かない。
+# mapclassify が pandas>=2.3 を要求するため 2.3 系に固定する。
+pandas>=2.3,<3
 numpy
-streamlit_aggrid
-pathlib
+plotly
+streamlit-aggrid
 geopandas
 folium
-streamlit_folium
+streamlit-folium
 matplotlib
 mapclassify
-
-
-
