@@ -2,6 +2,8 @@
 
 import streamlit as st
 
+st.title('東京都選挙・人口ダッシュボード')
+
 ####
 #st.snow()
 st.markdown("""
