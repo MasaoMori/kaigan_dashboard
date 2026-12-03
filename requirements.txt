@@ -1,12 +1,13 @@
-streamlit
+# 動作確認済みのバージョンに固定(Python 3.13.2)。更新するときは .venv で動作確認してから変える。
 # pandas 3 では Styler.applymap などが削除され 01_Election / 02_Population が動かない。
 # mapclassify が pandas>=2.3 を要求するため 2.3 系に固定する。
-pandas>=2.3,<3
-numpy
-plotly
-streamlit-aggrid
-geopandas
-folium
-streamlit-folium
-matplotlib
-mapclassify
+streamlit==1.68.0
+pandas==2.3.3
+numpy==2.5.5
+plotly==7.2.0
+streamlit-aggrid==1.2.1.post2
+geopandas==1.2.1
+folium==1.0.0
+streamlit-folium==0.28.1
+matplotlib==3.11.2
+mapclassify==2.11.0

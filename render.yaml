@@ -1,0 +1,14 @@
+# Render (https://render.com) の Blueprint。リポジトリを接続して「New → Blueprint」で使う。
+services:
+  - type: web
+    name: kaigan-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run 00_Home.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: CARTO_API_KEY
+        sync: false   # 値は Render の画面で入力する(Git には入れない)

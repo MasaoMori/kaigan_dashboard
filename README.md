@@ -83,3 +83,17 @@ streamlit run 00_Home.py          # 必ず kaigan_dashboard 直下で実行(デ�
 * `2023`: 従来のデータ(品川区のみ。基準日不明)。
 * `2026`: 2026年に各区サイトから取得した全23区のデータ。世帯数は総世帯数(外国人を含む)。基準日は区ごとに異なる(10月〜12月)。
 * 町丁目名は地図データ(`geoshape/*.geojson` の `S_NAME`)と一致させる。
+
+## Render(無料 Web サービス)での公開
+
+`render.yaml` を用意してある。
+
+1. https://render.com で GitHub を連携し、「New → Blueprint」でこのリポジトリを選ぶ(手動なら「New → Web Service」)。
+2. 作成時に `CARTO_API_KEY` の値を入力する(キーは https://www.carto.com/basemaps/apikey/ で取得。Git には入れない)。
+3. 手動で設定する場合: Build Command `pip install -r requirements.txt` / Start Command
+   `streamlit run 00_Home.py --server.port $PORT --server.address 0.0.0.0 --server.headless true` /
+   環境変数 `PYTHON_VERSION=3.13.2`、`CARTO_API_KEY` / Health Check Path `/_stcore/health`。
+
+* 無料プランはメモリ約512MB。geopandas を使う Ward Population ページが落ちないか公開前に確認する。
+* 15分ほどアクセスがないと停止し、次のアクセスで再起動する(初回表示に1分ほどかかる)。
+* `requirements.txt` は動作確認済みのバージョンに固定している。
